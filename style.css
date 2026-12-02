@@ -1,0 +1,1993 @@
+
+:root {
+  --bg: #090a16;
+  --surface: #151322;
+  --pink: #e9a7be;
+  --rose: #a85b7c;
+  --white: #f4e9e8;
+  --muted: #b8a9bd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent),
+    radial-gradient(2px 2px at 70% 20%, #e9a7be 50%, transparent),
+    radial-gradient(1px 1px at 85% 75%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 40% 80%, #fff 50%, transparent);
+  background-size: 240px 240px;
+  opacity: .65;
+  animation: starsMove 35s linear infinite;
+}
+
+@keyframes starsMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-240px); }
+}
+
+.entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: radial-gradient(ellipse at center, #29172d, #090a16 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity .9s, visibility .9s;
+}
+
+.entrance.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.envelope {
+  font-size: 75px;
+  margin-bottom: 30px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-14px) rotate(5deg); }
+}
+
+.eyebrow {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+}
+
+.entrance h1 {
+  font-size: clamp(42px, 7vw, 68px);
+  margin-bottom: 14px;
+}
+
+.entrance > p:not(.eyebrow) {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  border: 1px solid var(--rose);
+  background: linear-gradient(135deg, #55263f, #321d37);
+  color: white;
+  text-decoration: none;
+  padding: 15px 28px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px #a85b7c55;
+}
+
+.small-note {
+  color: #88798e;
+  font-size: 11px;
+  margin-top: 28px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#mainContent {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #090a16dd;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ffffff0d;
+}
+
+.logo {
+  color: var(--pink);
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 12px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--pink);
+}
+
+.music-btn {
+  background: transparent;
+  border: 1px solid #70425d;
+  color: var(--pink);
+  border-radius: 30px;
+  padding: 9px 16px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  background: radial-gradient(ellipse at 50% 40%, #341b36aa, transparent 65%);
+}
+
+.hero h1 {
+  font-size: clamp(60px, 10vw, 110px);
+  line-height: .95;
+  margin-bottom: 28px;
+}
+
+em {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.hero-text {
+  max-width: 430px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.countdown {
+  margin-top: 65px;
+}
+
+.countdown p {
+  color: var(--pink);
+  letter-spacing: 3px;
+  font-size: 9px;
+  margin-bottom: 15px;
+}
+
+#countdown {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+}
+
+.scroll-hint {
+  margin-top: 65px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #98849c;
+}
+
+.section {
+  padding: 110px 8%;
+  text-align: center;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.section h2, .final-section h2 {
+  font-size: clamp(43px, 7vw, 68px);
+  margin-bottom: 18px;
+}
+
+.section-intro {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 45px;
+}
+
+/* PHOTO GALLERY */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: start;
+  perspective: 1200px;
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #211a2b, #120f1d 72%);
+  padding: 11px 11px 42px;
+  border: 1px solid rgba(233, 167, 190, .22);
+  border-radius: 3px;
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+  transform: rotate(var(--rotation, 0deg));
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity .75s ease,
+    transform .55s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .55s ease,
+    border-color .4s ease;
+}
+
+.photo-card:nth-child(6n + 1) { --rotation: -1deg; }
+.photo-card:nth-child(6n + 2) { --rotation: .8deg; }
+.photo-card:nth-child(6n + 3) { --rotation: -.5deg; }
+.photo-card:nth-child(6n + 4) { --rotation: .9deg; }
+.photo-card:nth-child(6n + 5) { --rotation: -.8deg; }
+.photo-card:nth-child(6n) { --rotation: .4deg; }
+
+.photo-card::after {
+  content: "a moment to keep  ♡";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  color: #d9a8c2;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: .4px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.photo-card img {
+  width: 100%;
+  height: clamp(230px, 25vw, 340px);
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+  cursor: zoom-in;
+  filter: saturate(.92) contrast(1.02);
+  transition:
+    transform .8s cubic-bezier(.2, .8, .2, 1),
+    filter .6s ease;
+}
+
+.photo-card:nth-child(4n + 2) img,
+.photo-card:nth-child(4n + 3) img {
+  height: clamp(260px, 28vw, 375px);
+}
+
+.photo-card.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--rotation, 0deg));
+}
+
+.photo-card:hover,
+.photo-card.visible:hover {
+  z-index: 2;
+  transform: translateY(-9px) rotate(0deg) scale(1.015);
+  border-color: rgba(233, 167, 190, .58);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, .48),
+    0 0 28px rgba(233, 167, 190, .12);
+}
+
+.photo-card:hover img {
+  transform: scale(1.045);
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.photo-card p {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--pink);
+  font-size: 20px;
+  margin-top: 15px;
+}
+
+.photo-placeholder {
+  grid-column: 1 / -1;
+  padding: 65px 20px;
+  border: 1px dashed #70425d;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+/* VIDEO GALLERY */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(18px, 2.2vw, 30px);
+  align-items: stretch;
+}
+
+.video-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(35, 25, 44, .96), rgba(15, 13, 25, .98));
+  padding: 13px;
+  border: 1px solid rgba(233, 167, 190, .2);
+  border-radius: 15px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .25);
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity .75s ease,
+    transform .45s ease,
+    border-color .4s ease,
+    box-shadow .45s ease;
+}
+
+.video-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.video-card:hover,
+.video-card.visible:hover {
+  transform: translateY(-7px);
+  border-color: rgba(233, 167, 190, .55);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, .4),
+    0 0 25px rgba(233, 167, 190, .1);
+}
+
+.video-card video {
+  width: 100%;
+  height: clamp(260px, 34vw, 430px);
+  max-height: none;
+  object-fit: contain;
+  border-radius: 9px;
+  display: block;
+  background: radial-gradient(circle, #211729, #050509 75%);
+}
+
+.video-card p {
+  margin: 0;
+  padding: 17px 8px 12px;
+  color: var(--pink);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  letter-spacing: .3px;
+}
+
+.video-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 9px;
+  padding: 10px 21px;
+  border: 1px solid rgba(233, 167, 190, .55);
+  border-radius: 30px;
+  color: #f7dce9;
+  background: linear-gradient(120deg, rgba(168, 91, 124, .28), rgba(88, 51, 106, .35));
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background .3s ease,
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.video-card button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(120deg, #a85b7c, #68436f);
+  box-shadow: 0 0 22px rgba(233, 167, 190, .2);
+}
+
+/* SECTION DECORATION */
+
+#memories,
+#videos {
+  position: relative;
+}
+
+#memories::before,
+#videos::before {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin: 0 auto 25px;
+  background: linear-gradient(90deg, transparent, #e9a7be, transparent);
+}
+
+/* MESSAGES */
+
+.messages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.messages > .eyebrow,
+.messages > h2 {
+  grid-column: 1 / -1;
+}
+
+.message-card {
+  background: linear-gradient(145deg, #21182b, #11101c);
+  border: 1px solid #ffffff12;
+  padding: 35px 22px;
+  border-radius: 14px;
+}
+
+.message-card span {
+  color: var(--pink);
+  font-size: 30px;
+}
+
+.message-card h3 {
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.message-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+/* LOVE LETTER */
+
+.letter-card {
+  max-width: 650px;
+  margin: 30px auto 0;
+  padding: 50px;
+  background: linear-gradient(140deg, #211927, #151321);
+  border: 1px solid #a85b7c55;
+  border-radius: 8px;
+  text-align: left;
+  line-height: 2;
+  color: #e6d5dc;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+}
+
+.letter-card p {
+  margin-bottom: 20px;
+}
+
+.signature {
+  color: var(--pink);
+  font-style: italic;
+  font-size: 27px;
+}
+
+/* FINAL SECTION */
+
+.final-section {
+  text-align: center;
+  padding: 120px 20px;
+  background: radial-gradient(ellipse at center, #371b36, transparent 70%);
+}
+
+.final-section > p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 420px;
+  margin: 20px auto 30px;
+  line-height: 1.8;
+}
+
+.cake {
+  font-size: 75px;
+  margin-bottom: 30px;
+  animation: float 3s infinite;
+}
+
+#finalMessage {
+  color: var(--pink);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+  margin-top: 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8c7c91;
+  font-size: 11px;
+  border-top: 1px solid #ffffff10;
+}
+
+/* PHOTO LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 5, 13, 0.96);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: .35s ease;
+  padding: 25px;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 85%;
+  max-height: 82vh;
+  object-fit: contain;
+  border: 1px solid #e9a7be55;
+  border-radius: 8px;
+  box-shadow: 0 0 60px #e9a7be20;
+  transform: scale(.92);
+  transition: .35s ease;
+}
+
+.lightbox.active img {
+  transform: scale(1);
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  border: 1px solid #e9a7be66;
+  background: #21182b;
+  color: #e9a7be;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-close {
+  top: 25px;
+  right: 25px;
+}
+
+.lightbox-prev {
+  left: 25px;
+}
+
+.lightbox-next {
+  right: 25px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 22px;
+  color: #e9a7be;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+/* ENTRANCE DESIGN */
+
+.entrance {
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 40%, #38203f 0%, #1b1228 38%, #090611 78%);
+}
+
+.entrance::before,
+.entrance::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.entrance::before {
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  left: -150px;
+  background: radial-gradient(circle, #d65c9b20, transparent 70%);
+}
+
+.entrance::after {
+  width: 500px;
+  height: 500px;
+  bottom: -280px;
+  right: -180px;
+  background: radial-gradient(circle, #8060d525, transparent 70%);
+}
+
+.entrance-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: entranceAppear 1.5s ease both;
+}
+
+@keyframes entranceAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.entrance-glow {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #bd559b16, transparent 68%);
+  pointer-events: none;
+}
+
+.entrance-orb {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd4e9;
+  box-shadow: 0 0 15px 4px #ed8bbd88;
+  animation: orbFloat 7s ease-in-out infinite;
+}
+
+.orb-one {
+  top: 23%;
+  left: 19%;
+}
+
+.orb-two {
+  right: 18%;
+  bottom: 24%;
+  animation-delay: -3s;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .3;
+  }
+  50% {
+    transform: translateY(-35px);
+    opacity: 1;
+  }
+}
+
+.entrance-topline {
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: #cba8c7;
+  margin-bottom: 25px;
+}
+
+/* 3D ENVELOPE */
+
+.envelope-scene {
+  position: relative;
+  width: 180px;
+  height: 155px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+  perspective: 900px;
+}
+
+.envelope-aura {
+  position: absolute;
+  width: 190px;
+  height: 130px;
+  border-radius: 50%;
+  background: #f35cae28;
+  filter: blur(35px);
+  animation: auraPulse 3s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  50% {
+    opacity: .55;
+    transform: scale(1.2);
+  }
+}
+
+.love-envelope {
+  position: relative;
+  width: 145px;
+  height: 100px;
+  transform-style: preserve-3d;
+  animation: envelopeFloat 4s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f8ddec, #bd8eaf);
+  box-shadow: 0 15px 45px #0008;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f5d9e9, #d8b1d0);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ffeaf5, #c99ec7);
+  clip-path: polygon(0 0, 100% 0, 50% 57%);
+  transform-origin: top center;
+  z-index: 5;
+  filter: drop-shadow(0 3px 3px #75456b55);
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 22px;
+  background: radial-gradient(circle at 35% 30%, #ff8cbd, #e52872 65%, #a90048);
+  box-shadow: 0 3px 15px #d82a7588;
+  z-index: 6;
+}
+
+.letter-peek {
+  position: absolute;
+  width: 120px;
+  height: 90px;
+  left: 50%;
+  bottom: 5px;
+  transform: translateX(-50%);
+  background: linear-gradient(145deg, #fff9fc, #f3d9e9);
+  border-radius: 5px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #9d527d;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  box-shadow: 0 0 20px #f8c5e633;
+}
+
+.letter-heart {
+  color: #e34b8b;
+  font-size: 20px;
+  margin-top: 3px;
+}
+
+.envelope-shadow {
+  position: absolute;
+  width: 105px;
+  height: 13px;
+  bottom: 4px;
+  border-radius: 50%;
+  background: #0008;
+  filter: blur(9px);
+  animation: shadowPulse 4s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  50% {
+    transform: scale(.75);
+    opacity: .4;
+  }
+}
+
+/* WELCOME TEXT */
+
+.entrance-eyebrow {
+  margin: 14px 0 15px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #edaccb;
+}
+
+.entrance-title {
+  font-size: clamp(45px, 7vw, 76px);
+  line-height: 1.05;
+  margin-bottom: 18px;
+  color: #fff0f3;
+  text-shadow: 0 5px 35px #e9a7be22;
+}
+
+.entrance-title em {
+  color: #efb1ce;
+}
+
+.entrance-description {
+  color: #c5b3c9;
+  font-size: 14px;
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 32px;
+}
+
+/* GLASS BUTTON */
+
+.entrance-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 30px;
+  min-width: 220px;
+  justify-content: center;
+  border: 1px solid #e99bc5aa;
+  border-radius: 50px;
+  background: linear-gradient(120deg, #a83f7960, #58336a88);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 8px 35px #d94e8b22,
+    inset 0 1px 0 #ffffff30;
+  color: #fff7fb;
+  font-size: 13px;
+  letter-spacing: .3px;
+}
+
+.entrance-button:hover {
+  background: linear-gradient(120deg, #c44d8c, #794a86);
+  box-shadow: 0 0 45px #e65b9b55;
+  transform: translateY(-4px) scale(1.03);
+}
+
+.button-heart {
+  font-size: 19px;
+  color: #ffc4df;
+  transition: transform .3s;
+}
+
+.entrance-button:hover .button-heart {
+  transform: scale(1.4);
+}
+
+.entrance-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 38px;
+  color: #9e879f;
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.footer-line {
+  width: 24px;
+  height: 1px;
+  background: #a8799b77;
+}
+
+.bottom-decoration {
+  position: absolute;
+  bottom: 25px;
+  color: #806c88;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-card img,
+  .photo-card:nth-child(4n + 2) img,
+  .photo-card:nth-child(4n + 3) img {
+    height: clamp(220px, 34vw, 320px);
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 0 5%;
+    height: 65px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    min-height: 85vh;
+  }
+
+  .section {
+    padding: 80px 6%;
+  }
+
+  .video-grid,
+  .messages {
+    grid-template-columns: 1fr;
+  }
+
+  .messages > .eyebrow,
+  .messages > h2 {
+    grid-column: auto;
+  }
+
+  .letter-card {
+    padding: 28px;
+    font-size: 19px;
+  }
+
+  #countdown {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .photo-card {
+    padding: 7px 7px 34px;
+  }
+
+  .photo-card img,
+  .photo-card:nth-child(4n + 2) img,
+  .photo-card:nth-child(4n + 3) img {
+    height: clamp(155px, 48vw, 230px);
+  }
+
+  .photo-card::after {
+    bottom: 8px;
+    font-size: 15px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-card video {
+    height: min(112vw, 430px);
+  }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 75vh;
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
+
+  .entrance-topline {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .envelope-scene {
+    transform: scale(.9);
+    margin-bottom: 18px;
+  }
+
+  .entrance-title {
+    font-size: clamp(43px, 12vw, 60px);
+  }
+
+  .entrance-description {
+    font-size: 13px;
+  }
+
+  .entrance-footer {
+    font-size: 7px;
+    letter-spacing: 2px;
+    gap: 7px;
+  }
+
+  .footer-line {
+    width: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance-content,
+  .love-envelope,
+  .envelope-aura,
+  .envelope-shadow,
+  .entrance-orb,
+  .photo-card,
+  .photo-card img,
+  .video-card,
+  .video-card button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   ASTHA - PREMIUM MEMORY GALLERY
+========================================= */
+
+/* PHOTO GALLERY */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.photo-card {
+    position: relative;
+    padding: 8px;
+    background: #151322;
+    border: 1px solid rgba(233, 167, 190, .2);
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 1;
+    transform: none;
+    transition: transform .45s ease, box-shadow .45s ease,
+                border-color .45s ease;
+}
+
+.photo-card:nth-child(n) {
+    --rotation: 0deg;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 300px !important;
+    object-fit: cover;
+    display: block;
+    border-radius: 3px;
+    transition: transform .7s ease;
+}
+
+.photo-card::after {
+    content: none;
+}
+
+.photo-card p {
+    color: var(--pink);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    margin: 12px 0 5px;
+}
+
+.photo-card:hover {
+    transform: translateY(-7px);
+    border-color: #e9a7be88;
+    box-shadow: 0 18px 40px #0008, 0 0 20px #e9a7be18;
+}
+
+.photo-card:hover img {
+    transform: scale(1.035);
+}
+
+/* VIDEO GALLERY - CINEMATIC TWO COLUMN */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.video-card {
+    position: relative;
+    padding: 12px;
+    background: linear-gradient(145deg, #201929, #100e1b);
+    border: 1px solid rgba(233, 167, 190, .22);
+    border-radius: 14px;
+    overflow: hidden;
+    opacity: 1;
+    transform: none;
+    transition: transform .4s ease, box-shadow .4s ease,
+                border-color .4s ease;
+}
+
+.video-card video {
+    width: 100%;
+    height: 420px;
+    max-height: none;
+    display: block;
+    object-fit: contain;
+    background: #050509;
+    border-radius: 9px;
+}
+
+.video-card p {
+    padding: 15px 8px 7px;
+    margin: 0;
+    text-align: center;
+    color: var(--pink);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+}
+
+.video-card button {
+    display: none !important;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    border-color: #e9a7be88;
+    box-shadow: 0 20px 45px #0008, 0 0 25px #e9a7be18;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .photo-card img {
+        height: 260px !important;
+    }
+
+    .video-card video {
+        height: 360px;
+    }
+}
+
+@media(max-width: 600px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-card {
+        padding: 6px;
+    }
+
+    .photo-card img {
+        height: 190px !important;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .video-card video {
+        height: min(115vw, 480px);
+    }
+
+    .video-card p {
+        font-size: 20px;
+    }
+}
+
+/* FIX: MAKE ALL MEMORY PHOTOS VISIBLE */
+
+#photoGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+}
+
+#photoGrid .photo-card {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    height: auto !important;
+}
+
+#photoGrid .photo-card img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    height: 300px !important;
+    object-fit: cover !important;
+}
+
+@media (max-width: 600px) {
+    #photoGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    #photoGrid .photo-card img {
+        height: 190px !important;
+    }
+}
+
+/* =====================================
+   ASTHA'S PERSONAL LOVE LETTER
+===================================== */
+
+#letter .letter-card {
+    position: relative;
+    max-width: 760px;
+    margin: 45px auto;
+    padding: 65px 65px 55px;
+    overflow: hidden;
+
+    color: #59404c;
+    text-align: left;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 22px;
+    line-height: 2;
+
+    background:
+        radial-gradient(ellipse at 15% 10%, #fffdf5, transparent 55%),
+        linear-gradient(145deg, #f8ecdf, #f2dfdf 75%, #ead5dc);
+
+    border: 1px solid #d8b2bc;
+    border-radius: 5px;
+
+    box-shadow:
+        0 25px 65px #0007,
+        0 0 35px #e9a7be12,
+        inset 0 0 45px #c69a8b18;
+
+    /* The letter is revealed by the scroll-triggered unfolding animation below. */
+}
+
+/* Paper texture */
+
+#letter .letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            #a77d7210 4px
+        );
+
+    z-index: 0;
+}
+
+/* Decorative top corner */
+
+#letter .letter-card::after {
+    content: "♡";
+    position: absolute;
+    top: 14px;
+    right: 23px;
+    color: #c47e99;
+    font-size: 32px;
+    opacity: .75;
+}
+
+#letter .letter-card p {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 22px;
+    color: #59404c;
+}
+
+/* First greeting */
+
+#letter .letter-card p:first-child {
+    color: #a85b7c;
+    font-size: 26px;
+    font-style: italic;
+}
+
+/* Signature */
+
+#letter .signature {
+    display: inline-block;
+    color: #b65c82;
+    font-family: cursive;
+    font-size: 31px;
+    font-style: italic;
+    margin-top: 8px;
+    transform: rotate(-3deg);
+}
+
+/* Reveal animation */
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) rotateX(8deg);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+        filter: blur(0);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    #letter .letter-card {
+        padding: 42px 25px;
+        font-size: 19px;
+        line-height: 1.9;
+    }
+
+    #letter .letter-card p:first-child {
+        font-size: 23px;
+    }
+
+    #letter .signature {
+        font-size: 27px;
+    }
+}
+
+/* =====================================
+   ASTHA'S ROMANTIC UNFOLDING LOVE LETTER
+===================================== */
+
+#letter .letter-card {
+    position: relative;
+    transform-origin: top center;
+    opacity: 0;
+    transform: perspective(1200px) rotateX(-20deg) scaleY(.7);
+    clip-path: inset(0 0 100% 0);
+    animation: none !important;
+}
+
+#letter .letter-card.letter-opened {
+    animation: asthaUnfold 2s cubic-bezier(.2,.75,.25,1) forwards !important;
+}
+
+@keyframes asthaUnfold {
+    0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateX(-20deg) scaleY(.7);
+        clip-path: inset(0 0 100% 0);
+    }
+    35% {
+        opacity: 1;
+        clip-path: inset(0 0 65% 0);
+    }
+    70% {
+        transform: perspective(1200px) rotateX(5deg) scaleY(1.02);
+        clip-path: inset(0);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateX(0) scaleY(1);
+        clip-path: inset(0);
+    }
+}
+
+/* Heart-shaped wax seal */
+#letter .letter-card::after {
+    content: "♥";
+    position: absolute;
+    top: auto;
+    right: 30px;
+    bottom: 25px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 27px;
+    background: radial-gradient(circle at 35% 28%, #ffb4d0, #d94b85 55%, #9c285d);
+    border: 2px solid #f4b4ce;
+    box-shadow: 0 5px 18px #9c285d55;
+    opacity: 0;
+    transform: scale(.5) rotate(-12deg);
+    transition: opacity .6s ease, transform .6s ease;
+    transition-delay: 1.5s;
+}
+
+#letter .letter-card.letter-opened::after {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+}
+
+@media (max-width: 600px) {
+    #letter .letter-card::after {
+        width: 46px;
+        height: 46px;
+        right: 16px;
+        bottom: 16px;
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #letter .letter-card {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+    }
+    #letter .letter-card.letter-opened {
+        animation: none !important;
+    }
+}
+
+/* ==========================================
+   ASTHA'S LOVE LETTER — LUXURY EDITION
+========================================== */
+
+#letter .letter-card {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 760px;
+    margin: 55px auto;
+    padding: 70px 72px 100px;
+    overflow: hidden;
+
+    color: #59404c;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 22px;
+    line-height: 1.9;
+    text-align: left;
+
+    background:
+        radial-gradient(ellipse at 8% 5%, #fffdf7 0%, transparent 48%),
+        radial-gradient(ellipse at 95% 95%, #f0d5dc 0%, transparent 48%),
+        linear-gradient(135deg, #fff8ed, #f5e5e1 55%, #f0dce2);
+
+    border: 1px solid #d8aebd;
+    border-radius: 9px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, .48),
+        0 0 35px rgba(232, 151, 184, .13),
+        inset 0 0 55px rgba(180, 125, 130, .10);
+
+    outline: 1px solid rgba(255,255,255,.65);
+    outline-offset: -9px;
+
+    transform-origin: top center;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: perspective(1200px) rotateX(-16deg);
+}
+
+/* Fine parchment texture and decorative frame */
+
+#letter .letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    pointer-events: none;
+    border: 1px solid rgba(178, 119, 143, .30);
+    border-radius: 4px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(160, 110, 110, .025) 5px
+        );
+
+    z-index: 0;
+}
+
+/* Pink wax seal */
+
+#letter .letter-card::after {
+    content: "♥";
+    position: absolute;
+    right: 34px;
+    bottom: 30px;
+
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff4f8;
+    font-family: Georgia, serif;
+    font-size: 29px;
+
+    background:
+        radial-gradient(circle at 32% 25%,
+            #ffcfdf 0%,
+            #ed8db2 30%,
+            #c8497e 68%,
+            #8e2857 100%);
+
+    border: 3px solid #f7c2d5;
+    border-radius: 50%;
+
+    box-shadow:
+        0 5px 12px rgba(112, 34, 72, .30),
+        inset 0 2px 5px rgba(255,255,255,.45);
+
+    opacity: 0;
+    transform: scale(.3) rotate(-25deg);
+    transition:
+        opacity .7s ease,
+        transform .7s cubic-bezier(.2,.8,.2,1);
+
+    transition-delay: 1.5s;
+    z-index: 3;
+}
+
+/* Keep letter content above paper texture */
+
+#letter .letter-card p {
+    position: relative;
+    z-index: 1;
+    color: #59404c;
+    margin-bottom: 22px;
+}
+
+/* Greeting */
+
+#letter .letter-card p:first-child {
+    color: #ad607f;
+    font-size: 27px;
+    font-style: italic;
+    margin-bottom: 32px;
+}
+
+/* Handwritten signature */
+
+#letter .letter-card .signature {
+    display: inline-block;
+    position: relative;
+    z-index: 2;
+
+    margin-top: 12px;
+    color: #a94f78;
+    font-family: cursive;
+    font-size: 34px;
+    font-style: italic;
+    transform: rotate(-4deg);
+}
+
+/* Unfolding animation */
+
+@keyframes asthaLuxuryUnfold {
+    0% {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: perspective(1200px) rotateX(-16deg) translateY(25px);
+    }
+
+    45% {
+        opacity: 1;
+        clip-path: inset(0 0 45% 0);
+        transform: perspective(1200px) rotateX(5deg);
+    }
+
+    75% {
+        clip-path: inset(0);
+        transform: perspective(1200px) rotateX(-2deg);
+    }
+
+    100% {
+        opacity: 1;
+        clip-path: inset(0);
+        transform: perspective(1200px) rotateX(0);
+    }
+}
+
+#letter .letter-card.letter-opened {
+    animation: asthaLuxuryUnfold 2s cubic-bezier(.2,.75,.25,1) forwards !important;
+}
+
+/* Reveal the wax seal after unfolding */
+
+#letter .letter-card.letter-opened::after {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+}
+
+/* Mobile design */
+
+@media (max-width: 600px) {
+    #letter .letter-card {
+        margin: 30px 12px;
+        padding: 48px 28px 95px;
+        font-size: 19px;
+        line-height: 1.85;
+    }
+
+    #letter .letter-card p:first-child {
+        font-size: 23px;
+    }
+
+    #letter .letter-card .signature {
+        font-size: 28px;
+    }
+
+    #letter .letter-card::after {
+        width: 52px;
+        height: 52px;
+        right: 24px;
+        bottom: 22px;
+        font-size: 23px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #letter .letter-card {
+        opacity: 1;
+        clip-path: none;
+        transform: none;
+    }
+
+    #letter .letter-card.letter-opened {
+        animation: none !important;
+    }
+
+    #letter .letter-card::after {
+        opacity: 1;
+        transform: none;
+    }
+}
+ 
+/* ==========================================
+   FINAL FIX — LETTER APPEARS WITH ANIMATION
+========================================== */
+
+#letter .letter-card {
+    opacity: 0 !important;
+    visibility: visible !important;
+    clip-path: inset(0 0 100% 0);
+    transform-origin: top center;
+
+    animation: asthaFinalLetterOpen 2.2s
+        cubic-bezier(.2, .75, .25, 1) .3s forwards !important;
+}
+
+@keyframes asthaFinalLetterOpen {
+    0% {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+        transform: perspective(1200px) rotateX(-15deg) translateY(30px);
+        filter: blur(5px);
+    }
+
+    45% {
+        opacity: 1;
+        clip-path: inset(0 0 45% 0);
+        transform: perspective(1200px) rotateX(5deg) translateY(-5px);
+        filter: blur(0);
+    }
+
+    75% {
+        clip-path: inset(0);
+        transform: perspective(1200px) rotateX(-2deg);
+    }
+
+    100% {
+        opacity: 1;
+        clip-path: inset(0);
+        transform: perspective(1200px) rotateX(0);
+        filter: blur(0);
+    }
+}
+
+/* Heart seal appears after the paper opens */
+
+#letter .letter-card::after {
+    opacity: 0 !important;
+    animation: asthaHeartSeal .8s
+        cubic-bezier(.2, .8, .3, 1.4) 2.1s forwards !important;
+}
+
+@keyframes asthaHeartSeal {
+    0% {
+        opacity: 0;
+        transform: scale(.2) rotate(-35deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.18) rotate(8deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-12deg);
+    }
+}
+
+/* Mobile support */
+
+@media (max-width: 600px) {
+    #letter .letter-card {
+        padding: 45px 25px 95px;
+        font-size: 19px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #letter .letter-card {
+        animation: none !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+        transform: none !important;
+    }
+
+    #letter .letter-card::after {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}
+
+
+/* ==========================================
+   ASTHA — CINEMATIC LOVE LETTER EXPERIENCE
+========================================== */
+
+#letter .letter-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    clip-path: none !important;
+
+    transform-origin: top center;
+    animation: cinematicLetterOpen 2s
+        cubic-bezier(.2,.8,.25,1) both !important;
+
+    box-shadow:
+        0 25px 65px rgba(0,0,0,.35),
+        0 0 35px rgba(233,167,190,.22),
+        inset 0 0 45px rgba(198,154,139,.10);
+}
+
+/* Paper unfolding */
+
+@keyframes cinematicLetterOpen {
+    0% {
+        opacity: 0;
+        transform: perspective(1200px)
+                   rotateX(-25deg)
+                   translateY(70px)
+                   scale(.88);
+        filter: blur(8px);
+    }
+
+    45% {
+        opacity: 1;
+        transform: perspective(1200px)
+                   rotateX(8deg)
+                   translateY(-12px)
+                   scale(1.02);
+        filter: blur(0);
+    }
+
+    75% {
+        transform: perspective(1200px)
+                   rotateX(-3deg)
+                   translateY(4px)
+                   scale(1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(1200px)
+                   rotateX(0)
+                   translateY(0)
+                   scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Paragraphs appear one by one */
+
+#letter .letter-card p {
+    opacity: 0;
+    animation: letterWordsAppear .9s ease forwards;
+}
+
+#letter .letter-card p:nth-of-type(1) {
+    animation-delay: .8s;
+}
+
+#letter .letter-card p:nth-of-type(2) {
+    animation-delay: 1.2s;
+}
+
+#letter .letter-card p:nth-of-type(3) {
+    animation-delay: 1.6s;
+}
+
+#letter .letter-card p:nth-of-type(4) {
+    animation-delay: 2s;
+}
+
+@keyframes letterWordsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Handwritten signature */
+
+#letter .letter-card .signature {
+    opacity: 0;
+    animation: signatureAppear 1.4s
+        cubic-bezier(.2,.8,.2,1) 2.5s forwards;
+}
+
+@keyframes signatureAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(-35px) rotate(-8deg);
+        filter: blur(4px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateX(5px) rotate(2deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) rotate(-3deg);
+        filter: blur(0);
+    }
+}
+
+/* Wax heart seal */
+
+#letter .letter-card::after {
+    opacity: 0 !important;
+    animation: heartSealAppear 1s
+        cubic-bezier(.2,.8,.3,1.5) 3.2s forwards !important;
+}
+
+@keyframes heartSealAppear {
+    0% {
+        opacity: 0;
+        transform: scale(.1) rotate(-45deg);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.25) rotate(12deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-12deg);
+    }
+}
+
+/* Soft romantic glow */
+
+#letter .letter-card:hover {
+    box-shadow:
+        0 30px 75px rgba(0,0,0,.4),
+        0 0 45px rgba(233,167,190,.3),
+        inset 0 0 45px rgba(198,154,139,.10);
+
+    transition: box-shadow .6s ease;
+}
+
+/* Mobile support */
+
+@media(max-width:600px) {
+    #letter .letter-card {
+        animation-duration: 1.6s !important;
+    }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion:reduce) {
+    #letter .letter-card,
+    #letter .letter-card p,
+    #letter .letter-card .signature {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    #letter .letter-card::after {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}
