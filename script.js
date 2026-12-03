@@ -2733,6 +2733,77 @@ console.log("♡ Astha's birthday website is ready!");
         }
     `;
 
+/* MOBILE SECRET MESSAGE FIX */
+
+secretStyles.textContent += `
+    .secret-message-overlay {
+        box-sizing: border-box !important;
+        padding-top: max(12px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        overflow-y: auto !important;
+        align-items: center !important;
+    }
+
+    .secret-message-card {
+        box-sizing: border-box !important;
+        width: min(500px, 100%) !important;
+        max-height: calc(100vh - 40px) !important;
+        max-height: calc(100dvh - 40px) !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        padding: 25px 22px !important;
+        margin: auto !important;
+    }
+
+    .secret-message-close {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 2 !important;
+        background: #211629 !important;
+        box-shadow: 0 0 15px #211629;
+        margin-top: 18px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .secret-message-card p {
+        line-height: 1.7 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .secret-message-heart {
+        font-size: 38px !important;
+        margin-bottom: 10px !important;
+    }
+
+    @media (max-width: 600px) {
+        .secret-message-card {
+            padding: 22px 18px !important;
+            max-height: calc(100dvh - 30px) !important;
+        }
+
+        .secret-message-card h2 {
+            font-size: 27px !important;
+            margin-bottom: 15px !important;
+        }
+
+        .secret-message-card p {
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+        }
+
+        .secret-message-signature {
+            font-size: 21px !important;
+            margin-top: 16px !important;
+        }
+
+        .secret-message-close {
+            width: 100%;
+            padding: 12px 14px !important;
+        }
+    }
+`;
+
+
     document.head.appendChild(secretStyles);
 
     // Create the secret heart button
